@@ -64,6 +64,78 @@ def card_db():
     return _cards
 
 
+# ---------- banlist (Master Duel's own Forbidden & Limited list, via masterduelmeta) ----------
+BANLIST_MAX_AGE = 86400
+LIMIT_NAMES = {0: "Forbidden", 1: "Limited", 2: "Semi-Limited"}
+_banlist, _banlist_retry = None, 0
+
+
+def _name_key(name):
+    """Letters and digits only: the two sites punctuate some names differently (Maliss <P> / Maliss P)."""
+    return "".join(ch for ch in name.lower() if ch.isalnum())
+
+
+def _parse_banlist(cards):
+    """masterduelmeta cards -> {name key: copies allowed}, for cards allowed fewer than 3 copies."""
+    out = {}
+    for c in cards or []:
+        status = c.get("banStatus") or ""
+        if status == "Forbidden":
+            out[_name_key(c["name"])] = 0
+        elif status.startswith("Limited ") and status[8:].isdigit():
+            out[_name_key(c["name"])] = int(status[8:])
+    return out
+
+
+def banlist():
+    """{name key: copies allowed}, refreshed daily. If the site can't be reached the last downloaded
+    list is used; with no list at all this returns None, meaning limits could not be checked."""
+    global _banlist, _banlist_retry
+    if time.time() < _banlist_retry:
+        return _banlist
+    path = os.path.join(DATA_DIR, "mdm_banlist.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            _banlist = json.load(f) or None
+        fresh = time.time() - os.path.getmtime(path) < BANLIST_MAX_AGE
+    except (OSError, ValueError):
+        fresh = False
+    if not (fresh and _banlist):
+        q = urllib.parse.urlencode({"banStatus[$in]": "Forbidden,Limited 1,Limited 2", "limit": 1000,
+                                    "fields": "name,banStatus"})
+        try:
+            new = _parse_banlist(_get_json(f"{MDM}/cards?{q}", timeout=20))
+            if new:  # never replace a good list with an empty answer
+                _banlist = new
+                os.makedirs(DATA_DIR, exist_ok=True)
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(new, f, ensure_ascii=False)
+        except (OSError, ValueError, KeyError, AttributeError, TypeError):
+            pass
+    _banlist_retry = time.time() + 300  # look at the file or site again in 5 minutes
+    return _banlist
+
+
+def copy_limit(name):
+    """Most copies of a card a deck may have across main, extra and side."""
+    return min(MAX_COPIES, (banlist() or {}).get(_name_key(name), MAX_COPIES))
+
+
+def limit_problems(counts):
+    """{card name: copies in the deck} -> a message for each card over its copy limit."""
+    out = []
+    for name, n in counts.items():
+        limit = copy_limit(name)
+        if n <= limit:
+            continue
+        if limit == 0:
+            out.append(f"{name}: Forbidden on the Master Duel banlist, so it can't be used ({n} in this deck).")
+        else:
+            why = f"{LIMIT_NAMES[limit]} on the Master Duel banlist, " if limit in LIMIT_NAMES else ""
+            out.append(f"{name}: {why}{n} copies, the most allowed is {limit}.")
+    return out
+
+
 # ---------- masterduelmeta ----------
 def deck_types():
     q = urllib.parse.urlencode({"limit": 60, "sort": "-tournamentPower",
@@ -183,8 +255,12 @@ def analyse(deck, collection):
                 need_by_rarity[rarity] += missing
             rows.append({"section": section, "name": card["name"], "id": cid,
                          "rarity": rarity, "need": entry["amount"], "have": have,
-                         "missing": missing, "matched": bool(info),
+                         "missing": missing, "matched": bool(info), "limit": copy_limit(card["name"]),
                          "image": (info or {}).get("image")})
+
+    totals = {}
+    for r in rows:
+        totals[r["name"]] = totals.get(r["name"], 0) + r["need"]
 
     cp_cost = {r: need_by_rarity[r] * 30 for r in RARITIES}
     shortfall = {r: max(0, cp_cost[r] - cp_have[r]) for r in RARITIES}
@@ -204,6 +280,8 @@ def analyse(deck, collection):
         "shortfall_after_dismantle": after_dismantle,
         "complete": not any(shortfall.values()),
         "unmatched_missing": unmatched,
+        "limit_problems": limit_problems(totals),
+        "banlist_checked": banlist() is not None,
         "rows": rows,
     }
 
@@ -349,6 +427,8 @@ def my_decks(collection):
                 secs[sec] = [{"id": cid, "amount": n, **{k: v for k, v in card_by_id(cid).items()
                                                          if k in ("name", "md_rarity", "image", "desc")}}
                              for cid, n in counts.items()]
+                for c in secs[sec]:
+                    c["limit"] = copy_limit(c["name"])
             entry["cards"] = secs
             entry["size"] = {sec: sum(c["amount"] for c in v) for sec, v in secs.items()}
             entry["status"], entry["analysis"] = my_deck_status(collection, entry)
@@ -380,20 +460,15 @@ def my_deck_status(collection, entry):
         problems.append(f"Extra deck has {extra} cards; the most allowed is 15.")
     if side > 15:
         problems.append(f"Side deck has {side} cards; the most allowed is 15.")
-    totals = {}
-    for sec in ("main", "extra", "side"):
-        for c in entry["cards"].get(sec) or []:
-            totals[c["name"]] = totals.get(c["name"], 0) + c["amount"]
-    for n, k in totals.items():
-        if k > MAX_COPIES:
-            problems.append(f"{n}: {k} copies, the most allowed is {MAX_COPIES} (banlist limits may be lower).")
     a = analyse(my_deck_as_mdm(entry), collection)
+    problems += a["limit_problems"]
     a["deck"]["rank"] = "your in-game deck"
     missing_total = sum(a["cards_missing"].values()) + a.get("unmatched_missing", 0)
     if missing_total:
         problems.append(f"{missing_total} card(s) in it you don't own yet.")
     status = {"valid": not problems, "problems": problems, "cards_missing": a["cards_missing"],
-              "missing_total": missing_total, "shortfall": a["shortfall"], "can_finish_now": a["complete"]}
+              "missing_total": missing_total, "shortfall": a["shortfall"], "can_finish_now": a["complete"],
+              "banlist_checked": a["banlist_checked"]}
     return status, a
 
 

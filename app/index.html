@@ -87,6 +87,8 @@
   .hist .body { padding:0 14px 12px; }
   .progress { height:6px; background:#262b35; border-radius:3px; overflow:hidden; margin-top:4px; }
   .progress > div { height:100%; background:var(--ok); }
+  .limit { display:inline-block; font-size:11px; font-weight:600; border:1px solid currentColor; border-radius:4px; padding:0 5px; margin-left:6px; white-space:nowrap; color:var(--ur); }
+  .limit.l0 { color:var(--bad); }
   .packrow { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:6px 0; max-width:900px; }
 </style>
 </head>
@@ -125,6 +127,8 @@ const el = (tag, props = {}, ...kids) => {
 };
 const fmt = n => (n ?? 0).toLocaleString();
 const RAR = ["UR", "SR", "R", "N"];
+const limitTag = n => n < 3 ? el("span", { class: "limit l" + n, title: "Master Duel banlist: " + (n ? `at most ${n} per deck` : "can't be used"), text: ["Forbidden", "Limited 1", "Limited 2"][n] }) : null;
+const NO_BANLIST = "The banlist couldn't be downloaded, so only the 3-copy rule was checked. Try again when you're online.";
 async function api(path, opts) {
   const r = await fetch(path, opts); const j = await r.json().catch(() => ({ error: r.statusText }));
   if (!r.ok) throw new Error(j.error || r.statusText); return j;
@@ -208,6 +212,7 @@ async function loadMyDecks() {
         el("div", { text: d.name }),
         d.status ? el("div", { class: "sub " + (d.status.valid ? "ok" : "bad"), text: d.status.valid ? "✓ Ready to duel"
           : (d.status.missing_total ? `✗ ${d.status.missing_total} cards missing` + (RAR.some(r => d.status.shortfall[r]) ? " · short " + RAR.filter(r => d.status.shortfall[r]).map(r => `${fmt(d.status.shortfall[r])} ${r}`).join(", ") + " CP" : " · CP covers it") : "✗ Not a legal deck yet") }) : null,
+        d.analysis && d.analysis.limit_problems.length ? el("div", { class: "sub bad", text: `✗ ${d.analysis.limit_problems.length} card(s) over the banlist limit` }) : null,
         el("div", { class: "sub" + (d.outdated ? " bad" : ""), text: d.loaded ? `${d.size.main} main · ${d.size.extra} extra${d.outdated ? " · edited since saved, open once in game to update" : d.from_earlier_read ? " · saved list" : ""}` : "Not saved yet (open it once in the game)" }))));
   } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
 }
@@ -226,11 +231,12 @@ function pickMyDeck(d, node) {
     : `Saved list${d.read_at ? " from " + d.read_at.replace("T", " ").slice(0, 16) : ""}. It stays saved until you edit the deck in the game.` }));
   const st = d.status || {};
   out.append(el("div", { class: "banner " + (st.valid ? "ok" : "bad") },
-    el("b", { text: st.valid ? "✓ Ready to duel: legal deck and you own every card." : "✗ This deck can't be used yet" }),
+    el("b", { text: st.valid ? (st.banlist_checked ? "✓ Ready to duel: legal on the current banlist and you own every card." : "✓ Complete: you own every card. Banlist not checked.") : "✗ This deck can't be used yet" }),
     st.problems && st.problems.length ? el("ul", { style: "margin:6px 0 0" }, ...st.problems.map(p => el("li", { text: p }))) : null,
     st.missing_total ? el("div", { style: "margin-top:6px", text: st.can_finish_now
       ? "You have enough CP to craft the missing cards now (see Cost to finish)."
       : "CP still needed after spending what you have: " + RAR.filter(r => st.shortfall[r]).map(r => `${fmt(st.shortfall[r])} ${r}`).join(", ") }) : null));
+  if (st.banlist_checked === false) out.append(el("div", { class: "banner muted", text: NO_BANLIST }));
   const tabs = el("div", { class: "tabs" }), list = el("div"), costPane = el("div"), match = el("div"), askPane = el("div");
   [["Deck list", list], ["Cost to finish", costPane], ["Matching guides", match], ["Ask AI", askPane]].forEach(([label, pane], i) => {
     const b = el("button", { class: i ? "" : "on", text: label + (pane === costPane && st.missing_total ? ` (${st.missing_total} missing)` : ""), onclick: () => {
@@ -251,7 +257,7 @@ function pickMyDeck(d, node) {
     for (const c of cards) { const miss = missingBy[c.name + "|" + sec] || 0;
       g.append(el("div", { class: "cardcell", title: c.desc || "", style: miss ? "outline:2px solid #c0504d;border-radius:6px" : "" },
         c.image ? el("img", { src: c.image, loading: "lazy", alt: "", style: miss === c.amount ? "opacity:.45" : "" }) : el("div", { class: "noimg" }),
-        el("div", { class: "cn", text: `${c.name} ×${c.amount}` }),
+        el("div", { class: "cn", text: `${c.name} ×${c.amount}` }, limitTag(c.limit)),
         miss ? el("div", { class: "cn bad", text: `missing ${miss}` }) : null)); }
     list.append(g);
   }
@@ -384,7 +390,8 @@ async function loadSaved() {
       return el("div", { class: "item", onclick: e => { document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); e.currentTarget.classList.add("sel"); analyse(d.url); } },
         el("div", { text: d.name }),
         el("div", { class: "sub", text: `${d.author} · ${d.event || ""}` }),
-        el("div", { class: "sub " + (d.complete ? "ok" : ""), text: d.complete ? "Ready to build" : `Short: ${d.shortfall.UR} UR · ${d.shortfall.SR} SR · ${d.shortfall.R} R · ${d.shortfall.N} N CP` }));
+        el("div", { class: "sub " + (d.complete ? "ok" : ""), text: d.complete ? "Ready to build" : `Short: ${d.shortfall.UR} UR · ${d.shortfall.SR} SR · ${d.shortfall.R} R · ${d.shortfall.N} N CP` }),
+        d.limit_problems.length ? el("div", { class: "sub bad", text: `✗ ${d.limit_problems.length} card(s) over the banlist limit` }) : null);
     }));
   } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
 }
@@ -564,9 +571,14 @@ function render(a) {
 function renderCost(a, cost) {
   const noCollection = !a.cp_have || Object.values(a.cp_have).every(v => !v) && a.rows.every(r => !r.have);
   if (noCollection) cost.append(el("div", { class: "banner bad", text: "No collection loaded, so everything shows as missing. Press “Read collection from game”." }));
-  cost.append(el("div", { class: "banner " + (a.complete ? "ok" : ""), text: a.complete
-    ? "You can build this deck now with the CP you have."
+  cost.append(el("div", { class: "banner " + (a.complete && !a.limit_problems.length ? "ok" : ""), text: a.complete
+    ? (a.limit_problems.length ? "You have enough CP for this list as written, but it isn't legal." : "You can build this deck now with the CP you have.")
     : "Craft points still needed after spending what you have: " + RAR.filter(r => a.shortfall[r]).map(r => `${fmt(a.shortfall[r])} ${r}`).join(", ") }));
+
+  if (a.limit_problems.length) cost.append(el("div", { class: "banner bad" }, el("b", { text: "✗ Not legal on the current banlist" }),
+    el("ul", { style: "margin:6px 0 0" }, ...a.limit_problems.map(p => el("li", { text: p }))),
+    el("div", { style: "margin-top:6px", text: "The cost below is for the list as written, so swap these cards before you craft." })));
+  if (!a.banlist_checked) cost.append(el("div", { class: "banner muted", text: NO_BANLIST }));
 
   const tiles = el("div", { class: "tiles" });
   for (const r of RAR) {
@@ -586,7 +598,7 @@ function renderCost(a, cost) {
   for (const r of rows) {
     tbl.append(el("tr", { class: r.missing ? "" : "done" },
       el("td", {}, r.image ? el("img", { class: "thumb", src: r.image, loading: "lazy", alt: "" }) : null),
-      el("td", { text: r.name + (r.section !== "main" ? ` (${r.section})` : "") + (r.matched ? "" : " ⚠ not matched") }),
+      el("td", { text: r.name + (r.section !== "main" ? ` (${r.section})` : "") + (r.matched ? "" : " ⚠ not matched") }, limitTag(r.limit)),
       el("td", { class: r.rarity, text: r.rarity || "?" }),
       el("td", { class: "num", text: r.need }), el("td", { class: "num", text: r.have }),
       el("td", { class: "num " + (r.missing ? "bad" : "ok"), text: r.missing || "✓" })));
