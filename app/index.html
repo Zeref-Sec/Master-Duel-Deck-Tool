@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Master Duel Deck Tool</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b35; --text:#e6e8ee; --dim:#8b93a3;
+          --ur:#e0b54a; --sr:#a78bfa; --r:#60a5fa; --n:#9ca3af; --ok:#4ade80; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  .wallet { display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); }
+  .wallet b { color:var(--text); font-variant-numeric:tabular-nums; }
+  button { background:#2b3240; color:var(--text); border:1px solid #3a4352; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
+  button:hover { background:#353d4d; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .spacer { flex:1; }
+  main { display:grid; grid-template-columns: 260px 300px 1fr; height:calc(100vh - 57px); }
+  .col { border-right:1px solid var(--line); overflow:auto; }
+  .col h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:0; padding:12px 14px 6px; position:sticky; top:0; background:var(--bg); }
+  .item { padding:8px 14px; cursor:pointer; border-bottom:1px solid #1c2029; }
+  .item:hover, .item.sel { background:#1b202a; }
+  .item .sub { color:var(--dim); font-size:12px; }
+  .detail { overflow:auto; padding:16px 22px; }
+  .urlbox { display:flex; gap:8px; margin-bottom:16px; }
+  .urlbox input { flex:1; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:7px 10px; font:inherit; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:12px 0 18px; }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .tile .k { font-size:12px; font-weight:600; }
+  .tile .v { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .tile .s { color:var(--dim); font-size:12px; }
+  .UR { color:var(--ur); } .SR { color:var(--sr); } .R { color:var(--r); } .N { color:var(--n); }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #1f242e; }
+  th { color:var(--dim); font-weight:500; font-size:12px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.done td { color:var(--dim); }
+  .thumb { width:28px; height:40px; object-fit:cover; border-radius:2px; vertical-align:middle; }
+  .banner { padding:10px 12px; border-radius:8px; background:var(--panel); border:1px solid var(--line); margin:8px 0; }
+  .muted { color:var(--dim); }
+  details summary { cursor:pointer; color:var(--dim); margin:14px 0 6px; }
+  .tabs { display:flex; gap:6px; margin:12px 0 4px; }
+  .tabs button.on { background:#3b4a63; border-color:#4c5f80; }
+  .chip { display:inline-block; background:#232937; border:1px solid #333b4b; border-radius:4px; padding:1px 6px; margin:1px 2px; font-size:13px; cursor:default; }
+  .chip.big { padding:3px 8px; }
+  .chip.pick, .chip.inhand { cursor:pointer; }
+  .chip.pick:hover { background:#2f3748; }
+  .chip.inhand { background:#2d3b2a; border-color:#3f5a3a; }
+  .chips { margin:6px 0; line-height:2; }
+  .cardgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:10px; }
+  .cardcell { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px; font-size:12px; }
+  .cardcell img, .cardcell .noimg { width:100%; aspect-ratio: 0.69; object-fit:cover; border-radius:3px; background:#222; }
+  .cardcell .cn { font-weight:600; margin-top:4px; }
+  .guide { max-width:900px; }
+  .guide h4 { margin:18px 0 4px; color:#cfd6e4; }
+  .guide p, .guide li { margin:4px 0; }
+  .decklist { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:8px 0; }
+  .askrow { display:flex; gap:8px; align-items:flex-start; margin:12px 0; flex-wrap:wrap; }
+  .askrow textarea { flex:1; min-width:280px; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:7px 10px; font:inherit; }
+  .askrow select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px; font:inherit; }
+  .answer { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; max-width:900px; }
+  .answer:empty { display:none; }
+  .answer h4 { margin:10px 0 4px; }
+  .lefttabs { display:flex; gap:4px; padding:10px 10px 0; }
+  .lefttabs button { flex:1; padding:5px 4px; font-size:12px; }
+  .lefttabs button.on { background:#3b4a63; border-color:#4c5f80; }
+  .badge { font-size:11px; color:var(--ok); margin-left:4px; }
+  .keybox { background:var(--panel); border:1px dashed #4c5f80; border-radius:8px; padding:10px 12px; margin:10px 0; max-width:900px; }
+  .keybox input { width:320px; background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:6px 8px; font:inherit; }
+  .aipanel { position:fixed; top:64px; right:20px; width:460px; z-index:10; background:var(--panel); border:1px solid #3a4352; border-radius:10px; padding:14px 16px; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  .aipanel input, .aipanel select { width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:6px 8px; font:inherit; margin:4px 0 8px; }
+  .aipanel .row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .aipanel h3 { margin:0 0 8px; font-size:15px; }
+  .deckbar { float:right; display:flex; gap:6px; }
+  .filt { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:4px 0 10px; }
+  .filt button.on { background:#3b4a63; border-color:#4c5f80; }
+  .exportbox { position:relative; }
+  .exportbox .menu { position:absolute; right:0; top:34px; z-index:5; width:330px; background:var(--panel); border:1px solid #3a4352; border-radius:8px; padding:10px; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  .exportbox .menu button, .exportbox .menu a { display:block; width:100%; text-align:left; margin:4px 0; }
+  .exportbox .menu a { color:var(--r); padding:6px 2px; }
+  .hist { background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:8px 0; max-width:900px; }
+  .hist summary { padding:8px 12px; color:var(--text); }
+  .hist .body { padding:0 14px 12px; }
+  .progress { height:6px; background:#262b35; border-radius:3px; overflow:hidden; margin-top:4px; }
+  .progress > div { height:100%; background:var(--ok); }
+  .packrow { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:6px 0; max-width:900px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Master Duel Deck Tool</h1>
+  <div class="wallet" id="wallet">No collection loaded yet</div>
+  <div class="spacer"></div>
+  <span class="muted" id="readAt"></span>
+  <button id="dismantle">Dismantle</button>
+  <button id="aiset">AI settings</button>
+  <button id="refresh">Read collection from game</button>
+</header>
+<div id="aipanel" class="aipanel" hidden></div>
+<main>
+  <section class="col"><div class="lefttabs" id="lefttabs"></div><h2 id="lefttitle">Meta decks (by tournament power)</h2><div id="types"></div></section>
+  <section class="col"><h2 id="midtitle">Recent top decks</h2><div id="decks"><div class="item muted">Pick a deck type</div></div></section>
+  <section class="detail">
+    <div class="urlbox">
+      <input id="url" placeholder="Or paste a masterduelmeta.com top deck link">
+      <button id="go">Check deck</button>
+    </div>
+    <div id="result" class="muted">Choose a deck to see what you're missing and what it costs.</div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids) if (c != null) e.append(c);
+  return e;
+};
+const fmt = n => (n ?? 0).toLocaleString();
+const RAR = ["UR", "SR", "R", "N"];
+async function api(path, opts) {
+  const r = await fetch(path, opts); const j = await r.json().catch(() => ({ error: r.statusText }));
+  if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+
+function showWallet(c) {
+  const w = $("wallet"); w.replaceChildren();
+  if (!c || !c.currencies) { w.textContent = "No collection loaded yet. Open the game, log in, then press the button."; return; }
+  const cur = c.currencies;
+  const add = (label, val, cls) => w.append(el("span", {}, el("span", { class: cls || "", text: label + " " }), el("b", { text: fmt(val) })));
+  add("Gems", cur.gems_total);
+  add("UR CP", cur.cp_ur, "UR"); add("SR CP", cur.cp_sr, "SR"); add("R CP", cur.cp_r, "R"); add("N CP", cur.cp_n, "N");
+  add("Cards", c.card_count_unique);
+  $("readAt").textContent = c.read_at ? "Read " + c.read_at.replace("T", " ") : "";
+}
+
+let GUIDES = null;
+async function guides() { if (!GUIDES) { GUIDES = {}; (await api("/api/guides")).forEach(g => GUIDES[g.type_id] = g); } return GUIDES; }
+
+function setLeft(which) {
+  document.querySelectorAll("#lefttabs button").forEach(b => b.classList.toggle("on", b.dataset.k === which));
+  $("lefttitle").textContent = { meta: "Meta decks (by tournament power)", guides: "Decks with a written guide", mine: "Your decks", saved: "Saved decks" }[which];
+  ({ meta: loadTypes, guides: loadGuideList, mine: loadMyDecks, saved: loadSaved })[which]();
+}
+
+async function loadTypes() {
+  const box = $("types");
+  box.replaceChildren(el("div", { class: "item muted", text: "Loading..." }));
+  try {
+    const [types, g] = await Promise.all([api("/api/decktypes"), guides().catch(() => ({}))]);
+    box.replaceChildren(...types.map(t => el("div", { class: "item", onclick: e => pickType(t, e.currentTarget) },
+      el("div", {}, el("span", { text: t.name }), g[t._id] ? el("span", { class: "badge", title: "Has a written guide", text: "📖 guide" }) : null),
+      el("div", { class: "sub", text: `Power ${t.tournamentPower}${t.tier ? " · Tier " + t.tier : ""}` }))));
+  } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: "Couldn't load deck types: " + e.message })); }
+}
+
+async function pickType(t, node) {
+  document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); node.classList.add("sel");
+  $("midtitle").textContent = "Recent top decks";
+  const box = $("decks"); box.replaceChildren(el("div", { class: "item muted", text: "Loading..." }));
+  const g = await guides().catch(() => ({}));
+  const guideItem = g[t._id] ? el("div", { class: "item", onclick: e => { selMid(e.currentTarget); showLearnOnly(t._id, t.name); } },
+    el("div", { text: "📖 Read the " + t.name + " guide" }), el("div", { class: "sub", text: "Core cards, combos and the full write-up" })) : null;
+  try {
+    const decks = await api("/api/decks?type=" + encodeURIComponent(t._id));
+    if (!decks.length) return box.replaceChildren(...[guideItem, el("div", { class: "item muted", text: "No recent top decks for this deck type" })].filter(Boolean));
+    box.replaceChildren(...[guideItem].filter(Boolean), ...decks.map(d => el("div", { class: "item", onclick: e => pickDeck(d.url, e.currentTarget) },
+      el("div", { text: `${d.author_name || "?"} · ${d.event || ""}` }),
+      el("div", { class: "sub", text: `${(d.created || "").slice(0, 10)} · ${d.urPrice ?? "?"} UR / ${d.srPrice ?? "?"} SR CP` }))));
+  } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
+}
+
+function selMid(node) { document.querySelectorAll("#decks .item").forEach(n => n.classList.remove("sel")); node.classList.add("sel"); }
+
+async function loadGuideList() {
+  const box = $("types"); box.replaceChildren(el("div", { class: "item muted", text: "Loading..." }));
+  try {
+    const list = Object.values(await guides());
+    box.replaceChildren(...list.map(g => el("div", { class: "item", onclick: e => pickType({ _id: g.type_id, name: g.name }, e.currentTarget) },
+      el("div", { text: g.name }), el("div", { class: "sub", text: "Guide updated " + (g.date || "").slice(0, 10) }))));
+  } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
+}
+
+function showLearnOnly(typeId, name) {
+  const out = $("result"); out.className = "";
+  const pane = el("div");
+  out.replaceChildren(el("h2", { style: "margin:0", text: name }), pane);
+  loadLearn(typeId, pane);
+}
+
+async function loadMyDecks() {
+  const box = $("types"); box.replaceChildren(el("div", { class: "item muted", text: "Loading..." }));
+  $("midtitle").textContent = "";
+  $("decks").replaceChildren(el("div", { class: "item muted", text: "Pick one of your decks on the left." }));
+  try {
+    const decks = await api("/api/mydecks");
+    if (!decks.length) return box.replaceChildren(el("div", { class: "item muted", text: "No decks yet. Open the game and press “Read collection from game”." }));
+    box.replaceChildren(
+      el("div", { class: "item muted", style: "cursor:default;font-size:12px", text: "The game only loads a deck's cards when you open it. Open a deck in the in-game Deck Editor, then press “Read collection from game”. Decks are remembered after that." }),
+      ...decks.map(d => el("div", { class: "item", onclick: e => pickMyDeck(d, e.currentTarget) },
+        el("div", { text: d.name }),
+        d.status ? el("div", { class: "sub " + (d.status.valid ? "ok" : "bad"), text: d.status.valid ? "✓ Ready to duel"
+          : (d.status.missing_total ? `✗ ${d.status.missing_total} cards missing` + (RAR.some(r => d.status.shortfall[r]) ? " · short " + RAR.filter(r => d.status.shortfall[r]).map(r => `${fmt(d.status.shortfall[r])} ${r}`).join(", ") + " CP" : " · CP covers it") : "✗ Not a legal deck yet") }) : null,
+        el("div", { class: "sub" + (d.outdated ? " bad" : ""), text: d.loaded ? `${d.size.main} main · ${d.size.extra} extra${d.outdated ? " · edited since saved, open once in game to update" : d.from_earlier_read ? " · saved list" : ""}` : "Not saved yet (open it once in the game)" }))));
+  } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
+}
+
+function pickMyDeck(d, node) {
+  document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); node.classList.add("sel");
+  const out = $("result"); out.className = ""; out.replaceChildren();
+  if (d.loaded) {
+    const rows = []; for (const sec of ["main", "extra", "side"]) for (const c of d.cards[sec] || []) rows.push({ name: c.name, section: sec, need: c.amount });
+    out.append(el("div", { class: "deckbar" }, exportMenu({ mydeck: d.id, rows, name: d.name })));
+  }
+  out.append(el("h2", { style: "margin:0", text: d.name }));
+  if (!d.loaded) { out.append(el("p", { class: "muted", text: "This deck's card list hasn't been saved yet. In Master Duel, open this deck in the Deck Editor once, then press “Read collection from game” at the top. The tool keeps the list from then on, so you won't need to open it again unless you edit the deck." })); return; }
+  out.append(el("p", { class: d.outdated ? "bad" : "muted", text: d.outdated
+    ? `You've edited this deck since its list was saved${d.read_at ? " (" + d.read_at.slice(0, 10) + ")" : ""}, so this may be out of date. Open it once in the Deck Editor and read your collection again to update it.`
+    : `Saved list${d.read_at ? " from " + d.read_at.replace("T", " ").slice(0, 16) : ""}. It stays saved until you edit the deck in the game.` }));
+  const st = d.status || {};
+  out.append(el("div", { class: "banner " + (st.valid ? "ok" : "bad") },
+    el("b", { text: st.valid ? "✓ Ready to duel: legal deck and you own every card." : "✗ This deck can't be used yet" }),
+    st.problems && st.problems.length ? el("ul", { style: "margin:6px 0 0" }, ...st.problems.map(p => el("li", { text: p }))) : null,
+    st.missing_total ? el("div", { style: "margin-top:6px", text: st.can_finish_now
+      ? "You have enough CP to craft the missing cards now (see Cost to finish)."
+      : "CP still needed after spending what you have: " + RAR.filter(r => st.shortfall[r]).map(r => `${fmt(st.shortfall[r])} ${r}`).join(", ") }) : null));
+  const tabs = el("div", { class: "tabs" }), list = el("div"), costPane = el("div"), match = el("div"), askPane = el("div");
+  [["Deck list", list], ["Cost to finish", costPane], ["Matching guides", match], ["Ask AI", askPane]].forEach(([label, pane], i) => {
+    const b = el("button", { class: i ? "" : "on", text: label + (pane === costPane && st.missing_total ? ` (${st.missing_total} missing)` : ""), onclick: () => {
+      tabs.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      [list, costPane, match, askPane].forEach(p => p.hidden = p !== pane);
+      if (pane === costPane && !costPane.dataset.loaded) { costPane.dataset.loaded = "1"; if (d.analysis) renderCost(d.analysis, costPane); }
+      if (pane === match && !match.dataset.loaded) loadMatches(d, match, askPane);
+      if (pane === askPane && !askPane.dataset.loaded) buildMyAsk(d, askPane);
+    } });
+    tabs.append(b); pane.hidden = i > 0;
+  });
+  out.append(tabs, list, costPane, match, askPane);
+  const missingBy = {}; for (const r of (d.analysis ? d.analysis.rows : [])) if (r.missing) missingBy[r.name + "|" + r.section] = r.missing;
+  for (const sec of ["main", "extra", "side"]) {
+    const cards = d.cards[sec] || []; if (!cards.length) continue;
+    list.append(el("h3", { text: `${sec[0].toUpperCase() + sec.slice(1)} deck (${d.size[sec]})` }));
+    const g = el("div", { class: "cardgrid" });
+    for (const c of cards) { const miss = missingBy[c.name + "|" + sec] || 0;
+      g.append(el("div", { class: "cardcell", title: c.desc || "", style: miss ? "outline:2px solid #c0504d;border-radius:6px" : "" },
+        c.image ? el("img", { src: c.image, loading: "lazy", alt: "", style: miss === c.amount ? "opacity:.45" : "" }) : el("div", { class: "noimg" }),
+        el("div", { class: "cn", text: `${c.name} ×${c.amount}` }),
+        miss ? el("div", { class: "cn bad", text: `missing ${miss}` }) : null)); }
+    list.append(g);
+  }
+}
+
+async function loadMatches(d, pane, askPane) {
+  pane.dataset.loaded = "1";
+  pane.replaceChildren(el("div", { class: "muted", text: "Comparing your deck with masterduelmeta's deck types (first time takes a few seconds)..." }));
+  try {
+    const m = await api("/api/match?id=" + encodeURIComponent(d.id));
+    pane.replaceChildren();
+    if (!m.length) { pane.append(el("p", { class: "muted", text: "No close match among masterduelmeta's deck types. The Ask AI tab still works from the card texts." })); return; }
+    d.matchType = m[0].type_id;
+    pane.append(el("p", { class: "muted", text: "How much of each deck type's usual core your deck contains. The best match is also used as background for Ask AI." }));
+    for (const x of m) {
+      const learnBox = el("div");
+      pane.append(el("div", { class: "banner" },
+        el("b", { text: x.name }), el("span", { text: ` · ${x.match}% of its core cards (${x.shared_cards} cards) · ` }),
+        x.has_guide ? el("button", { text: "📖 Open guide", onclick: e => { e.currentTarget.remove(); loadLearn(x.type_id, learnBox); } })
+                    : el("span", { class: "muted", text: "no written guide" }),
+        learnBox));
+    }
+  } catch (e) { pane.replaceChildren(el("div", { class: "bad", text: e.message })); }
+}
+
+async function buildMyAsk(d, pane) {
+  if (d.matchType === undefined) {
+    try { const m = await api("/api/match?id=" + encodeURIComponent(d.id)); d.matchType = m.length ? m[0].type_id : null; } catch { d.matchType = null; }
+  }
+  const rows = [];
+  for (const sec of ["main", "extra", "side"]) for (const c of d.cards[sec] || []) rows.push({ name: c.name, section: sec, need: c.amount });
+  buildAsk(rows, { mydeck: d.id, type_id: d.matchType }, pane);
+}
+
+async function keyBox(pane) {
+  let st; try { st = await api("/api/ai_status"); } catch { return; }
+  if (st.configured) return;
+  pane.prepend(el("div", { class: "keybox" }, el("b", { text: "One-time setup: " }),
+    el("span", { text: "add a free Gemini API key in " }),
+    el("button", { text: "AI settings", onclick: openAiPanel })));
+}
+
+async function openAiPanel() {
+  const p = $("aipanel");
+  if (!p.hidden) { p.hidden = true; return; }
+  p.hidden = false;
+  const st = await api("/api/ai_status").catch(() => ({}));
+  const msg = el("div", { class: "muted", style: "min-height:20px" });
+  const inp = el("input", { type: "password", placeholder: st.configured ? "Paste a new key to replace " + st.key_hint : "Paste your Gemini API key", autocomplete: "off" });
+  const model = el("select", {}, el("option", { value: st.model, text: st.model }));
+  const say = (text, cls) => { msg.className = cls || "muted"; msg.textContent = text; };
+  const fillModels = r => {
+    model.replaceChildren(...[...new Set([st.model, ...(r.models || [])])].map(m => el("option", { value: m, text: m, ...(m === st.model ? { selected: "" } : {}) })));
+  };
+  const test = async key => {
+    say("Testing...");
+    let r;
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 35000);
+      r = await api("/api/ai_test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }), signal: ctl.signal });
+      clearTimeout(t);
+    } catch (e) {
+      say(e.name === "AbortError" ? "No answer from Google after 35 seconds. Check your internet connection." :
+          (/not found/i.test(e.message) ? "The tool running in the background is an old version. Close it and start it again." : e.message), "bad");
+      return false;
+    }
+    if (!r.ok) { say(r.error, "bad"); return false; }
+    fillModels(r);
+    say(r.model_available ? `Key works. Model ${r.model} is available.` : `Key works, but ${r.model} isn't in your model list. Pick another below.`, r.model_available ? "ok" : "bad");
+    return true;
+  };
+  const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  p.replaceChildren(
+    el("h3", { text: "AI settings (Google Gemini, free tier)" }),
+    el("div", { text: st.configured ? `Saved key: ${st.key_hint} (from ${st.source})` : "No key saved yet." }),
+    el("div", { class: "muted", style: "font-size:12px;margin:4px 0 8px" }, el("span", { text: "Get a free key at " }),
+      el("a", { href: "https://aistudio.google.com/apikey", target: "_blank", rel: "noopener", style: "color:var(--r)", text: "aistudio.google.com/apikey" }),
+      el("span", { text: ". Saved only on this PC. On the free tier Google may use prompts to improve its products." })),
+    inp,
+    el("div", { class: "row" },
+      el("button", { text: "Test", onclick: () => test(inp.value) }),
+      el("button", { text: "Test & save", onclick: async () => {
+        if (!inp.value.trim()) return say("Paste a key first.", "bad");
+        if (await test(inp.value)) { const s2 = await post("/api/ai_key", { key: inp.value }); inp.value = ""; inp.placeholder = "Paste a new key to replace " + s2.key_hint; say("Key saved and working.", "ok"); }
+      } }),
+      st.configured ? el("button", { text: "Test saved key", onclick: () => test("") }) : null,
+      st.configured && st.source === "config.json" ? el("button", { text: "Remove key", onclick: async () => { await post("/api/ai_key", { key: "" }); p.hidden = true; openAiPanel(); } }) : null),
+    el("div", { text: "Model" }), model,
+    el("div", { class: "row" },
+      el("button", { text: "Save model", onclick: async () => { const s2 = await post("/api/ai_model", { model: model.value }); st.model = s2.model; say("Model set to " + s2.model, "ok"); } }),
+      el("button", { text: "Close", onclick: () => p.hidden = true })),
+    msg);
+  if (st.configured) test("");
+}
+
+
+function exportMenu(d) {
+  const box = el("span", { class: "exportbox" });
+  const menu = el("div", { class: "menu" }); menu.hidden = true;
+  const btn = el("button", { text: "Export ▾", onclick: () => { menu.hidden = !menu.hidden; } });
+  const note = el("div", { class: "muted", style: "font-size:12px" });
+  const ydkHref = "/api/ydk?" + (d.mydeck ? "mydeck=" + encodeURIComponent(d.mydeck) : "url=" + encodeURIComponent(d.url));
+  menu.append(
+    el("div", { style: "font-weight:600;margin-bottom:4px", text: "Get this deck into Master Duel" }),
+    d.mdm ? el("a", { href: d.mdm, target: "_blank", rel: "noopener", text: "1. Open on masterduelmeta, then Share → “to Master Duel”" }) : null,
+    el("a", { href: ydkHref, text: (d.mdm ? "2. " : "") + "Download .ydk file" }),
+    el("button", { text: "Copy card list as text", onclick: async () => {
+      const lines = []; for (const sec of ["main", "extra", "side"]) {
+        const rs = d.rows.filter(r => r.section === sec); if (!rs.length) continue;
+        lines.push(sec[0].toUpperCase() + sec.slice(1) + " deck:"); rs.forEach(r => lines.push(`${r.need}x ${r.name}`)); lines.push("");
+      }
+      try { await navigator.clipboard.writeText(lines.join("\n")); note.textContent = "Copied."; } catch { note.textContent = "Couldn't copy (browser blocked it)."; }
+    } }),
+    el("div", { class: "muted", style: "font-size:12px;margin-top:6px", text: "Master Duel imports decks through Konami's official card database (link your account there once). masterduelmeta's Share button uses that route; a .ydk file can be imported on Konami's database or other deck builders. This tool never writes to the game." }),
+    note);
+  box.append(btn, menu);
+  return box;
+}
+
+async function loadSaved() {
+  const box = $("types"); box.replaceChildren(el("div", { class: "item muted", text: "Loading..." }));
+  $("midtitle").textContent = "";
+  try {
+    const list = await api("/api/saved");
+    const plan = el("div", { class: "item", onclick: e => { document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); e.currentTarget.classList.add("sel"); showFarming(); } },
+      el("div", { text: "🧭 Farming plan (all saved decks)" }), el("div", { class: "sub", text: "Each deck also has its own Farming plan tab" }));
+    if (!list.length) return box.replaceChildren(plan, el("div", { class: "item muted", text: "No saved decks yet. Open any deck and press “☆ Save deck”." }));
+    box.replaceChildren(plan, ...list.map(d => {
+      const total = d.shortfall.UR + d.shortfall.SR + d.shortfall.R + d.shortfall.N;
+      return el("div", { class: "item", onclick: e => { document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); e.currentTarget.classList.add("sel"); analyse(d.url); } },
+        el("div", { text: d.name }),
+        el("div", { class: "sub", text: `${d.author} · ${d.event || ""}` }),
+        el("div", { class: "sub " + (d.complete ? "ok" : ""), text: d.complete ? "Ready to build" : `Short: ${d.shortfall.UR} UR · ${d.shortfall.SR} SR · ${d.shortfall.R} R · ${d.shortfall.N} N CP` }));
+    }));
+  } catch (e) { box.replaceChildren(el("div", { class: "item bad", text: e.message })); }
+}
+
+async function showFarming(out, url) {
+  if (!out) { out = $("result"); out.className = ""; }
+  out.replaceChildren(el("div", { class: "muted", text: "Working out your plan (first time looks up pack contents)..." }));
+  let f; try { f = await api("/api/farming" + (url ? "?url=" + encodeURIComponent(url) : "")); } catch (e) { out.replaceChildren(el("div", { class: "bad", text: e.message })); return; }
+  out.replaceChildren(el(url ? "h3" : "h2", { style: "margin:0", text: url ? "Farming plan for this deck" : "Farming plan for all saved decks" }),
+    el("p", { class: "muted", text: url ? "What to open, buy, craft and dismantle to finish just this deck. Cards your saved decks use are never suggested for dismantling. Advice only: the tool never plays for you."
+      : f.saved_count ? `For your ${f.saved_count} deck(s): saved decks plus any of your in-game decks that are missing cards. Cards shared between decks are counted once. Each deck also has its own plan in its Farming plan tab. Advice only: the tool never plays for you.` : "Save some decks first (☆ Save deck) and the plan will target them." }));
+  if (!f.saved_count) return;
+  const tiles = el("div", { class: "tiles" });
+  for (const r of RAR) tiles.append(el("div", { class: "tile" },
+    el("div", { class: "k " + r, text: `${r} · ${f.missing_by_rarity[r]} cards missing` }),
+    el("div", { class: "v " + (f.shortfall[r] ? "bad" : "ok"), text: f.shortfall[r] ? "−" + fmt(f.shortfall[r]) : "✓" }),
+    el("div", { class: "s", text: `Need ${fmt(f.cp_cost[r])} · have ${fmt(f.cp_have[r])} CP · spares ${fmt(f.spare[r].cp)}` })));
+  out.append(tiles);
+  out.append(el("h3", { text: "What to do" }));
+  const ul = el("ul"); f.advice.forEach(t => ul.append(el("li", { text: t, style: "margin:5px 0" }))); out.append(ul);
+  out.append(el("h3", { text: "Packs with the most cards you need" }),
+    el("p", { class: "muted", text: `Gems: ${fmt(f.gems)}. A 10-pack is 1,000 gems and averages about ${f.gem_math.ur_per_1000} URs and ${f.gem_math.sr_per_1000} SRs.` }));
+  for (const p of f.packs) {
+    out.append(el("div", { class: "packrow" },
+      el("div", {}, el("b", { text: p.name }), el("span", { class: "muted", text: ` · ${p.type}${p.expires ? " · until " + p.expires.slice(0, 10) : ""}` }),
+        p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener", style: "color:var(--r);margin-left:8px", text: "pack list" }) : null),
+      el("div", {}, el("span", { class: "UR", text: `${p.UR} UR` }), el("span", { text: " · " }), el("span", { class: "SR", text: `${p.SR} SR` }), el("span", { class: "muted", text: " copies you need" + (p.type === "Normal Pack" ? " (huge card pool, low odds per card)" : "") })),
+      el("div", { class: "chips" }, ...p.cards.map(c => chip(`${c.name}${c.copies > 1 ? " ×" + c.copies : ""}`, "", c.rarity)))));
+  }
+  if (f.structures && f.structures.length) {
+    out.append(el("h3", { text: "Structure Decks (500 gems, fixed contents, up to 3 copies)" }),
+      el("p", { class: "muted", text: "Unlike packs, every card is guaranteed. Each line shows what that copy adds towards your saved decks." }));
+    for (const d of f.structures) {
+      const box = el("div", { class: "packrow" },
+        el("div", {}, el("b", { text: d.name }),
+          d.url ? el("a", { href: d.url, target: "_blank", rel: "noopener", style: "color:var(--r);margin-left:8px", text: "deck list" }) : null));
+      for (const c of d.copies) {
+        const g = c.got, cls = c.verdict === "worth it" ? "ok" : (c.verdict === "maybe" ? "" : "muted");
+        box.append(el("div", { style: "margin-top:6px" },
+          el("span", { class: cls, style: "font-weight:600", text: `Copy ${c.copy}: ${c.verdict}` }),
+          el("span", { class: "muted", text: " · " }),
+          ...RAR.filter(r => g[r]).flatMap((r, i) => [i ? el("span", { text: " · " }) : null, el("span", { class: r, text: `${g[r]} ${r}` })]).filter(Boolean),
+          el("span", { class: "muted", text: ` (saves ${RAR.filter(r => g[r]).map(r => fmt(c.cp_saved[r]) + " " + r).join(", ")} CP)` })),
+          el("div", { class: "chips" }, ...c.cards.map(x => chip(`${x.name}${x.copies > 1 ? " ×" + x.copies : ""}`, "", x.rarity))));
+      }
+      out.append(box);
+    }
+  }
+  if (f.craft_only.length) out.append(el("h3", { text: "Craft only (in no current pack)" }),
+    el("div", { class: "chips" }, ...f.craft_only.map(c => chip(`${c.name}${c.copies > 1 ? " ×" + c.copies : ""}`, "", c.rarity))));
+  const det = spareList(f.spare);
+  out.append(det);
+}
+
+const DIS = { own: true, rar: "", q: "", onlySpare: true };
+async function showDismantle() {
+  const out = $("result"); out.className = "";
+  out.replaceChildren(el("div", { class: "muted", text: "Checking your cards against your decks..." }));
+  let d; try { d = await api("/api/dismantle?own=" + (DIS.own ? 1 : 0)); } catch (e) { out.replaceChildren(el("div", { class: "bad", text: e.message })); return; }
+  const own = el("input", { type: "checkbox" }); own.checked = DIS.own;
+  own.addEventListener("change", () => { DIS.own = own.checked; showDismantle(); });
+  const only = el("input", { type: "checkbox" }); only.checked = DIS.onlySpare;
+  const search = el("input", { type: "search", placeholder: "Search cards", value: DIS.q, style: "width:200px" });
+  const rarBtns = el("span", {}), body = el("div");
+  out.replaceChildren(el("h2", { style: "margin:0", text: "Dismantle" }),
+    el("p", { class: "muted", text: `Shows how many copies of each card you can dismantle without leaving any of your ${d.saved_count} saved deck(s)` +
+      (d.include_own ? ` or your ${d.own_checked} checked in-game deck(s)` : "") + " short. Prize copies can't be dismantled and count towards what you keep; the plainest finishes go first. Nothing is dismantled for you: do it in the game." }));
+  if (!d.saved_count && !d.include_own) out.append(el("div", { class: "banner bad", text: "No saved decks and in-game decks are off, so every copy shows as spare. Save the decks you're aiming for first." }));
+  if (d.unchecked_decks.length) out.append(el("div", { class: "banner bad",
+    text: `Not checked yet: ${d.unchecked_decks.join(", ")}. The game only loads a deck's card list once you open it, so open these decks in Master Duel and press “Read collection from game” before dismantling.` }));
+  const tiles = el("div", { class: "tiles" });
+  for (const r of RAR) tiles.append(el("div", { class: "tile" }, el("div", { class: "k " + r, text: r }),
+    el("div", { class: "v", text: fmt(d.totals[r].cp) + " CP" }), el("div", { class: "s", text: `from ${fmt(d.totals[r].copies)} spare copies` })));
+  out.append(tiles, el("div", { class: "filt" },
+    el("label", {}, own, el("span", { text: " Also protect my in-game decks" })),
+    el("label", {}, only, el("span", { text: " Only cards with spares" })), search, rarBtns), body);
+  const draw = () => {
+    const q = DIS.q.toLowerCase();
+    const rows = d.rows.filter(x => (!DIS.rar || x.rarity === DIS.rar) && (!DIS.onlySpare || x.dismantle) && (!q || x.name.toLowerCase().includes(q)));
+    const tbl = el("table", {}, el("tr", {}, el("th", {}), el("th", { text: "Card" }), el("th", { text: "Rarity" }),
+      el("th", { class: "num", text: "Own" }), el("th", { class: "num", text: "Prize" }), el("th", { class: "num", text: "Decks need" }),
+      el("th", { class: "num", text: "Safe to dismantle" }), el("th", { class: "num", text: "CP" }), el("th", { text: "Used in" })));
+    for (const x of rows.slice(0, 400)) {
+      const fin = Object.entries(x.dismantle_finish).map(([f, n]) => `${n} ${f}`).join(", ");
+      tbl.append(el("tr", { class: x.dismantle ? "" : "done" },
+        el("td", {}, x.image ? el("img", { class: "thumb", src: x.image, loading: "lazy", alt: "" }) : null),
+        el("td", { text: x.name }), el("td", { class: x.rarity, text: x.rarity }),
+        el("td", { class: "num", text: String(x.total), title: `${x.basic} basic · ${x.glossy} glossy · ${x.royal} royal · ${x.prize} prize` }),
+        el("td", { class: "num", text: x.prize ? String(x.prize) : "" }),
+        el("td", { class: "num", text: String(x.need) }),
+        el("td", { class: "num " + (x.dismantle ? "ok" : ""), text: x.dismantle ? `${x.dismantle}${fin ? " (" + fin + ")" : ""}` : "0" }),
+        el("td", { class: "num", text: x.cp ? fmt(x.cp) : "" }),
+        el("td", { class: "muted", style: "font-size:12px", text: x.used_by.length ? x.used_by.map(u => `${u.deck} ×${u.copies}`).join("; ") : "no deck" })));
+    }
+    body.replaceChildren(el("div", { class: "muted", text: `${fmt(rows.length)} card(s)${rows.length > 400 ? ", showing the first 400 (use search or a rarity filter)" : ""}` }), tbl);
+  };
+  [["", "All"], ...RAR.map(r => [r, r])].forEach(([r, label]) => {
+    const b = el("button", { class: DIS.rar === r ? "on" : "", text: label, style: "margin-right:4px" });
+    b.addEventListener("click", () => { DIS.rar = r; rarBtns.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); });
+    rarBtns.append(b);
+  });
+  only.addEventListener("change", () => { DIS.onlySpare = only.checked; draw(); });
+  search.addEventListener("input", () => { DIS.q = search.value; draw(); });
+  draw();
+}
+
+function spareList(sp) {
+  const det = el("details", {}, el("summary", { text: "Spare copies you could dismantle without breaking any of your decks" }),
+    el("p", { class: "muted", text: "A copy is spare only if none of your in-game decks, your saved decks or this deck needs it. Prize copies can't be dismantled and count towards what you keep. Plainest finishes go first." }));
+  if (sp.unchecked_decks && sp.unchecked_decks.length) det.append(el("div", { class: "banner bad",
+    text: `Not checked yet: ${sp.unchecked_decks.join(", ")}. The game only loads a deck's card list once you open it, so open these decks in Master Duel and press “Read collection from game” before dismantling.` }));
+  for (const r of RAR) { const s2 = sp[r]; if (!s2.copies) continue;
+    det.append(el("div", { class: r, style: "margin-top:8px;font-weight:600", text: `${r}: ${s2.copies} copies → ${fmt(s2.cp)} CP` }));
+    const l = el("ul", { style: "margin:4px 0 0;columns:2" });
+    s2.cards.slice(0, 80).forEach(c => l.append(el("li", { text: `${c.name} ×${c.copies} (${c.cp} CP)${c.in_decks ? ` · decks use ${c.in_decks}` : " · in no deck"}` })));
+    det.append(l); }
+  return det;
+}
+
+function histKey(target) { return target.mydeck ? "my:" + target.mydeck : target.url; }
+
+function historyItem(h) {
+  const body = el("div", { class: "body" });
+  renderAnswer(body, h.answer);
+  const del = el("button", { text: "Delete", style: "margin-top:8px" });
+  const d = el("details", { class: "hist" },
+    el("summary", { text: `${new Date(h.at * 1000).toLocaleString()} · ${h.hand.length ? h.hand.join(", ") : "no hand"}${h.going ? " · going " + h.going : ""}${h.question ? " · “" + h.question.slice(0, 60) + "”" : ""}` }),
+    body);
+  del.addEventListener("click", async () => { await api("/api/ai_history_delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: h.id }) }); d.remove(); });
+  body.append(del);
+  return d;
+}
+function pickDeck(url, node) {
+  document.querySelectorAll("#decks .item").forEach(n => n.classList.remove("sel")); if (node) node.classList.add("sel");
+  analyse(url);
+}
+
+async function analyse(url) {
+  const out = $("result"); out.className = ""; out.replaceChildren(el("div", { class: "muted", text: "Working it out..." }));
+  try { render(await api("/api/analyse?url=" + encodeURIComponent(url))); }
+  catch (e) { out.replaceChildren(el("div", { class: "bad", text: e.message })); }
+}
+
+function render(a) {
+  const out = $("result"); out.replaceChildren();
+  const link = "https://www.masterduelmeta.com/top-decks" + (a.deck.url || "");
+  const saveBtn = el("button", { text: a.saved ? "★ Saved" : "☆ Save deck", title: "Keep track of this deck in Saved Decks" });
+  saveBtn.addEventListener("click", async () => {
+    saveBtn.disabled = true;
+    try {
+      const r = await api("/api/saved", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: a.deck.url, remove: a.saved }) });
+      a.saved = r.saved; saveBtn.textContent = a.saved ? "★ Saved" : "☆ Save deck";
+      const on = document.querySelector("#lefttabs button.on"); if (on && on.dataset.k === "saved") loadSaved();
+    } catch (e) { saveBtn.textContent = "Couldn't save: " + e.message; }
+    finally { saveBtn.disabled = false; }
+  });
+  out.append(el("div", { class: "deckbar" }, saveBtn, exportMenu({ url: a.deck.url, mdm: link, rows: a.rows, name: a.deck.name })));
+  out.append(el("h2", { style: "margin:0" }, el("span", { text: a.deck.name || "Deck" })),
+    el("div", { class: "muted" }, el("span", { text: `by ${a.deck.author || "?"} · ${a.deck.rank || ""} · ${(a.deck.created || "").slice(0, 10)} · ` }),
+      el("a", { href: link, target: "_blank", rel: "noopener", style: "color:var(--r)", text: "view on masterduelmeta" })));
+  const tabs = el("div", { class: "tabs" }), panes = {};
+  const cost = el("div"), farmPane = el("div"), learnPane = el("div"), askPane = el("div");
+  [["Cost", cost], ["Farming plan", farmPane], ["Learn the deck", learnPane], ["Ask AI", askPane]].forEach(([label, pane], i) => {
+    const b = el("button", { class: i ? "" : "on", text: label, onclick: () => {
+      tabs.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      [cost, farmPane, learnPane, askPane].forEach(p => p.hidden = p !== pane);
+      if (pane === farmPane && !farmPane.dataset.loaded) { farmPane.dataset.loaded = "1"; showFarming(farmPane, a.deck.url); }
+      if (pane === learnPane && !learnPane.dataset.loaded) loadLearn(a.deck.type_id, learnPane);
+      if (pane === askPane && !askPane.dataset.loaded) buildAsk(a.rows, { url: a.deck.url }, askPane);
+    } });
+    tabs.append(b); pane.hidden = i > 0;
+  });
+  out.append(tabs, cost, farmPane, learnPane, askPane);
+  renderCost(a, cost);
+}
+
+function renderCost(a, cost) {
+  const noCollection = !a.cp_have || Object.values(a.cp_have).every(v => !v) && a.rows.every(r => !r.have);
+  if (noCollection) cost.append(el("div", { class: "banner bad", text: "No collection loaded, so everything shows as missing. Press “Read collection from game”." }));
+  cost.append(el("div", { class: "banner " + (a.complete ? "ok" : ""), text: a.complete
+    ? "You can build this deck now with the CP you have."
+    : "Craft points still needed after spending what you have: " + RAR.filter(r => a.shortfall[r]).map(r => `${fmt(a.shortfall[r])} ${r}`).join(", ") }));
+
+  const tiles = el("div", { class: "tiles" });
+  for (const r of RAR) {
+    const short = a.shortfall[r], after = a.shortfall_after_dismantle[r];
+    tiles.append(el("div", { class: "tile" },
+      el("div", { class: "k " + r, text: `${r} · ${a.cards_missing[r]} cards to craft` }),
+      el("div", { class: "v " + (short ? "bad" : "ok"), text: short ? "−" + fmt(short) : "✓" }),
+      el("div", { class: "s", text: `Cost ${fmt(a.cp_cost[r])} · have ${fmt(a.cp_have[r])} CP` }),
+      el("div", { class: "s", text: short ? (after ? `Still −${fmt(after)} after dismantling spares` : `Spares cover it (+${fmt(a.spare[r].cp)} CP)`) : `Spare copies worth ${fmt(a.spare[r].cp)} CP` })));
+  }
+  cost.append(tiles);
+
+  const tbl = el("table", {}, el("tr", {}, el("th", {}), el("th", { text: "Card" }), el("th", { text: "Rarity" }),
+    el("th", { class: "num", text: "Need" }), el("th", { class: "num", text: "Have" }), el("th", { class: "num", text: "Missing" })));
+  const rows = [...a.rows].sort((x, y) => (y.missing > 0) - (x.missing > 0) || RAR.indexOf(x.rarity) - RAR.indexOf(y.rarity));
+  let section = null;
+  for (const r of rows) {
+    tbl.append(el("tr", { class: r.missing ? "" : "done" },
+      el("td", {}, r.image ? el("img", { class: "thumb", src: r.image, loading: "lazy", alt: "" }) : null),
+      el("td", { text: r.name + (r.section !== "main" ? ` (${r.section})` : "") + (r.matched ? "" : " ⚠ not matched") }),
+      el("td", { class: r.rarity, text: r.rarity || "?" }),
+      el("td", { class: "num", text: r.need }), el("td", { class: "num", text: r.have }),
+      el("td", { class: "num " + (r.missing ? "bad" : "ok"), text: r.missing || "✓" })));
+  }
+  cost.append(tbl);
+
+  cost.append(spareList(a.spare));
+}
+
+
+function chip(name, text, extraCls) {
+  return el("span", { class: "chip " + (extraCls || ""), title: text || "", text: name });
+}
+
+async function loadLearn(typeId, pane) {
+  pane.dataset.loaded = "1";
+  if (!typeId) { pane.append(el("div", { class: "muted", text: "No deck type for this deck." })); return; }
+  pane.replaceChildren(el("div", { class: "muted", text: "Loading card stats and guide..." }));
+  let data;
+  try { data = await api("/api/learn?type=" + encodeURIComponent(typeId)); }
+  catch (e) { pane.replaceChildren(el("div", { class: "bad", text: e.message })); return; }
+  pane.replaceChildren();
+  const st = data.stats;
+  pane.append(el("p", { class: "muted", text: `Based on ${st.decks_sampled ?? "?"} recent ${st.name} lists on masterduelmeta. Hover a card to read it.` }));
+  const grid = (title, cards) => {
+    pane.append(el("h3", { text: title }));
+    const g = el("div", { class: "cardgrid" });
+    for (const c of cards) g.append(el("div", { class: "cardcell", title: c.text || "" },
+      c.image ? el("img", { src: c.image, loading: "lazy", alt: "" }) : el("div", { class: "noimg" }),
+      el("div", { class: "cn", text: c.name }),
+      el("div", { class: "sub" }, el("span", { class: c.rarity || "", text: (c.rarity || "?") + " " }),
+        el("span", { text: `${c.usage}% · ${c.copies} avg · you have ` }),
+        el("b", { class: c.have >= Math.round(c.copies) ? "ok" : "bad", text: String(c.have) }))));
+    pane.append(g);
+  };
+  grid("Core cards (in 80%+ of lists)", st.core);
+  if (st.flex.length) grid("Flex picks (30 to 80% of lists)", st.flex);
+
+  const g = data.guide;
+  if (!g) { pane.append(el("p", { class: "muted", text: "masterduelmeta has no written guide for this deck yet. Try the Ask AI tab for lines." })); return; }
+  pane.append(el("h3", {}, el("span", { text: "Guide and combo lines: " }),
+    el("a", { href: g.url, target: "_blank", rel: "noopener", style: "color:var(--r)", text: g.title })),
+    el("p", { class: "muted", text: "From masterduelmeta, updated " + (g.updated || "").slice(0, 10) + ". Card names are highlighted; hover to read them." }));
+  const db = Object.assign({}, g.texts || {}); [...st.core, ...st.flex].forEach(c => db[c.name] = c.text);
+  const box = el("div", { class: "guide" });
+  let list = null;
+  for (const b of g.blocks) {
+    if (b.t === "li") { if (!list) { list = el("ul"); box.append(list); } }
+    else list = null;
+    if (b.t === "cards") { box.append(el("div", { class: "chips" }, ...b.cards.map(n => chip(n, db[n], "big")))); continue; }
+    if (b.t === "deck") {
+      box.append(el("div", { class: "decklist" }, el("b", { text: b.title || "Deck list" }),
+        el("div", { class: "chips" }, ...[...b.main, ...b.extra].map(([n, k]) => chip(`${n} ×${k}`, db[n])))));
+      continue;
+    }
+    const node = el(b.t === "h" ? "h4" : b.t === "li" ? "li" : "p");
+    for (const p of b.parts) node.append(p.card ? chip(p.card, db[p.card]) : document.createTextNode(p.text));
+    (b.t === "li" ? list : box).append(node);
+  }
+  pane.append(box);
+}
+
+function buildAsk(rows, target, pane) {
+  pane.dataset.loaded = "1";
+  const hand = [];
+  const counts = {}; rows.forEach(r => counts[r.name] = (counts[r.name] || 0) + r.need);
+  const handBox = el("div", { class: "chips hand" });
+  const drawHand = () => {
+    handBox.replaceChildren(...(hand.length ? hand.map((n, i) => chip(n + " ✕", "", "inhand")) : [el("span", { class: "muted", text: "Click cards below to build your hand (up to 6)." })]));
+    handBox.querySelectorAll(".inhand").forEach((c, i) => c.addEventListener("click", () => { hand.splice(i, 1); drawHand(); }));
+  };
+  const picks = el("div", { class: "chips" });
+  for (const r of rows.filter(r => r.section === "main")) {
+    if (picks.querySelector(`[data-n="${CSS.escape(r.name)}"]`)) continue;
+    const c = chip(r.name, "", "pick"); c.dataset.n = r.name;
+    c.addEventListener("click", () => {
+      if (hand.length >= 6 || hand.filter(x => x === r.name).length >= counts[r.name]) return;
+      hand.push(r.name); drawHand();
+    });
+    picks.append(c);
+  }
+  const going = el("select", {}, el("option", { value: "first", text: "Going first" }), el("option", { value: "second", text: "Going second" }));
+  const q = el("textarea", { rows: "3", placeholder: "Optional question, e.g. What's my best line? What if they Ash my first search? How do I play through Kashtira?" });
+  const answer = el("div", { class: "answer" });
+  const histBox = el("div");
+  const btn = el("button", { text: "Ask AI" });
+  btn.addEventListener("click", async () => {
+    if (!hand.length && !q.value.trim()) { answer.replaceChildren(el("span", { class: "bad", text: "Pick some cards or type a question first." })); return; }
+    btn.disabled = true; btn.textContent = "Thinking... (can take up to a minute)";
+    answer.replaceChildren();
+    try {
+      const r = await api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...target, hand, going: going.value, question: q.value }) });
+      renderAnswer(answer, r.answer);
+      if (r.history) histBox.prepend(historyItem(r.history));
+      answer.append(el("div", { class: "muted", style: "margin-top:10px;font-size:12px",
+        text: `${r.model} · ${r.usage.input + r.usage.cached} input tokens (${r.usage.cached} cached) · ${r.usage.output} output` }));
+    } catch (e) { answer.replaceChildren(el("span", { class: "bad", text: e.message })); }
+    finally { btn.disabled = false; btn.textContent = "Ask AI"; }
+  });
+  pane.append(el("p", { class: "muted", text: "Build an opening hand and the AI (Google Gemini, free tier) will walk you through the line, using this decklist, the card texts and the masterduelmeta guide when there is one." }),
+    el("h4", { text: "Your hand" }), handBox, el("h4", { text: "Deck (main)" }), picks,
+    el("div", { class: "askrow" }, going, q, btn), answer, el("h4", { text: "Earlier questions about this deck" }), histBox);
+  drawHand();
+  keyBox(pane);
+  api("/api/ai_history?key=" + encodeURIComponent(histKey(target))).then(list => {
+    if (!list.length) histBox.append(el("div", { class: "muted", text: "None yet." }));
+    list.forEach(h => histBox.append(historyItem(h)));
+  }).catch(() => {});
+}
+
+function renderAnswer(box, text) {
+  for (const line of text.split("\n")) {
+    const h = line.match(/^#{1,6}\s+(.*)/);
+    const div = el(h ? "h4" : "div");
+    const src = h ? h[1] : line;
+    src.split(/(\*\*[^*]+\*\*)/).forEach(part => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) div.append(el("b", { text: part.slice(2, -2) }));
+      else div.append(document.createTextNode(part));
+    });
+    if (!line.trim()) div.innerHTML = "&nbsp;";
+    box.append(div);
+  }
+}
+
+$("refresh").addEventListener("click", async e => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Reading...";
+  try {
+    showWallet(await api("/api/refresh", { method: "POST" }));
+    const on = document.querySelector("#lefttabs button.on"); if (on && on.dataset.k === "mine") loadMyDecks(); if (on && on.dataset.k === "saved") loadSaved();
+  }
+  catch (err) { $("wallet").replaceChildren(el("span", { class: "bad", text: "Couldn't read the collection. Is Master Duel open and logged in? " + err.message })); }
+  finally { b.disabled = false; b.textContent = "Read collection from game"; }
+});
+$("aiset").addEventListener("click", openAiPanel);
+$("dismantle").addEventListener("click", () => { document.querySelectorAll("#types .item").forEach(n => n.classList.remove("sel")); showDismantle(); });
+$("go").addEventListener("click", () => $("url").value.trim() && pickDeck($("url").value.trim()));
+$("url").addEventListener("keydown", e => e.key === "Enter" && $("go").click());
+api("/api/collection").then(showWallet).catch(() => {});
+[["meta", "Meta"], ["guides", "Guides"], ["mine", "My decks"], ["saved", "Saved"]].forEach(([k, label]) =>
+  $("lefttabs").append(el("button", { text: label, "data-k": k, onclick: () => setLeft(k) })));
+setLeft("meta");
+</script>
+</body>
+</html>
