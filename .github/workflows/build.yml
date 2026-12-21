@@ -1,0 +1,61 @@
+name: Build Windows exe
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release to publish, e.g. v1.1.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: call "Build EXE.bat" < nul
+      - name: Check that the exe starts and serves the page
+        shell: pwsh
+        run: |
+          mkdir smoke | Out-Null
+          Copy-Item MasterDuelDeckTool.exe smoke
+          $p = Start-Process smoke\MasterDuelDeckTool.exe -ArgumentList '--no-browser' -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $page = $null
+          foreach ($i in 1..60) {
+            try { $page = Invoke-WebRequest http://127.0.0.1:8765/ -TimeoutSec 5; break } catch { Start-Sleep 2 }
+          }
+          Get-Content out.txt, err.txt
+          Stop-Process -Name MasterDuelDeckTool -Force -ErrorAction SilentlyContinue
+          if (-not $page -or $page.Content -notmatch 'Master Duel Deck Tool') { throw 'The exe did not serve its page.' }
+          Write-Host 'The exe started and served its page.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MasterDuelDeckTool
+          path: MasterDuelDeckTool.exe
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: MasterDuelDeckTool
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          cp "docs/releases/$VERSION.md" notes.md
+          printf '\n**SHA-256** (MasterDuelDeckTool.exe): `%s`\n' "$(sha256sum MasterDuelDeckTool.exe | cut -d' ' -f1)" >> notes.md
+          gh release create "$VERSION" MasterDuelDeckTool.exe --target "$GITHUB_SHA" --title "Master Duel Deck Tool $VERSION" --notes-file notes.md
