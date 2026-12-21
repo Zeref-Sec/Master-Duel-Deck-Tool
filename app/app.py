@@ -71,7 +71,8 @@ class Handler(BaseHTTPRequestHandler):
                 for d in store.saved_decks():
                     a = engine.analyse(d["deck"], c)
                     out.append({k: d[k] for k in ("url", "name", "author", "event", "saved_at")} |
-                               {"cards_missing": a["cards_missing"], "shortfall": a["shortfall"], "complete": a["complete"]})
+                               {"cards_missing": a["cards_missing"], "shortfall": a["shortfall"], "complete": a["complete"],
+                                "limit_problems": a["limit_problems"]})
                 return self._send(200, out)
             if u.path == "/api/dismantle":
                 return self._send(200, engine.dismantle_report(engine.load_collection(), q.get("own", "1") != "0"))

@@ -147,11 +147,12 @@ def plan(collection, deck=None):
 
     # Combined need across all saved decks: a card needed by several decks counts at its highest copy count.
     need, rarity, used_by = {}, {}, {}
-    per_deck = []
+    per_deck, over_limit = [], []
     for s in saved:
         a = engine.analyse(s["deck"], collection)
         per_deck.append({"url": s["url"], "name": s["name"], "author": s["author"],
                          "cards_missing": a["cards_missing"], "shortfall": a["shortfall"], "complete": a["complete"]})
+        over_limit += [p for p in a["limit_problems"] if p not in over_limit]
         counts = {}
         for r in a["rows"]:
             counts[r["name"]] = counts.get(r["name"], 0) + r["need"]
@@ -189,6 +190,8 @@ def plan(collection, deck=None):
 
     gems = cur.get("gems_total", 0)
     advice = _advice(shortfall, spare, gems, pack_list, missing_by_rarity, collection, structures)
+    if over_limit:
+        advice.insert(0, "Check the banlist before you craft. These cards are over the current limit: " + " ".join(over_limit))
     return {
         "saved_count": len(saved), "decks": per_deck, "scope": "deck" if deck is not None else "all",
         "missing_by_rarity": missing_by_rarity, "cp_cost": cp_cost, "cp_have": cp_have, "shortfall": shortfall,

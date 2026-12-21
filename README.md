@@ -6,9 +6,12 @@ A deck-building helper for **Yu-Gi-Oh! Master Duel** on Windows. It reads your c
 running game, compares it with top decks from [masterduelmeta.com](https://www.masterduelmeta.com), and tells you:
 
 - what each deck costs you in Crafting Points (CP), after the cards you already own;
+- whether each deck is legal on the current Master Duel banlist (Forbidden, Limited and Semi-Limited cards);
 - which cards you can safely dismantle without breaking any of your decks;
 - which packs and Structure Decks to spend your gems on;
 - how a deck plays, from masterduelmeta guides and a free AI coach.
+
+<p align="center"><img src="docs/images/deck-cost.png" width="900" alt="Cost of a masterduelmeta deck compared with your collection"></p>
 
 Everything runs on your PC in your web browser. The tool never plays, clicks or automates anything in the game.
 
@@ -82,24 +85,32 @@ The first start downloads the card database (about 25 MB), so it takes a little 
   database account linked to Master Duel; then use "Copy from Linked Decklist" in the game.
 - **Cost**: what you own, what's missing, the CP it costs per rarity, your shortfall, and whether dismantling
   spare cards would cover it.
+- **Banlist**: limited cards carry a **Forbidden**, **Limited 1** or **Limited 2** tag, and a red banner lists any card
+  the deck runs too many of, which can happen with lists made before a banlist update.
 - **Farming plan**: what to open, buy, craft and dismantle to finish this one deck.
 - **Learn the deck**: core and flex cards from masterduelmeta's usage stats, and the written guide with combo
   lines. Hover a card to read its text.
 - **Ask AI**: build an opening hand, choose going first or second, ask a question, and get a step-by-step line
   from Google Gemini. Every question and answer is kept under that deck.
 
+<p align="center"><img src="docs/images/ask-ai.png" width="900" alt="Ask AI tab with the hand builder and earlier questions"></p>
+
 ### One of your in-game decks
 - A banner says whether the deck is legal and complete: 40 to 60 main deck cards, at most 15 Extra and 15 Side,
-  at most 3 copies of a card, and no cards you don't own. Master Duel lets you save decks that break these rules.
-- **Deck list**: cards you're missing are outlined in red.
+  no card over its banlist limit (Forbidden 0, Limited 1, Semi-Limited 2, all others 3), and no cards you don't own. Master Duel lets you save decks that break these rules.
+- **Deck list**: cards you're missing are outlined in red, and limited cards carry their banlist tag.
 - **Cost to finish**: CP needed to craft the missing cards.
 - **Matching guides**: the masterduelmeta deck types closest to your deck, with their guides.
 - **Ask AI**: like above, for your own list.
 
+<p align="center"><img src="docs/images/my-deck.png" width="900" alt="An in-game deck with missing cards outlined in red"></p>
+
+<p align="center"><img src="docs/images/banlist-check.png" width="900" alt="Banlist check on an in-game deck, listing cards over their limit"></p>
+
 ### Farming plan
 For one deck (its **Farming plan** tab), or for every saved deck plus your incomplete in-game decks (top of the
 **Saved** tab):
-- **What to do**: the plan in plain words.
+- **What to do**: the plan in plain words, starting with a warning if a deck has cards over their banlist limit.
 - **Structure Decks**: those on sale, with what the 1st, 2nd and 3rd copy (500 gems each) would add, and a
   verdict: *worth it*, *maybe* or *low value*.
 - **Packs**: Secret and Selection packs ranked by how many of your missing SR and UR cards they hold, with end
@@ -107,10 +118,17 @@ For one deck (its **Farming plan** tab), or for every saved deck plus your incom
 - **Craft only**: cards in no pack you can open now.
 - **Spare copies** you could dismantle.
 
+<p align="center"><img src="docs/images/farming-plan.png" width="900" alt="Farming plan with advice and pack recommendations"></p>
+
 ### Dismantle page
 Every card you own, with: copies by finish, prize copies, the most copies any of your decks needs, which decks
 use it, how many copies are **safe to dismantle**, and the CP you'd get back. You can filter by rarity, search,
 show only cards with spares, and choose whether your in-game decks are protected as well as your saved decks.
+
+<p align="center"><img src="docs/images/dismantle.png" width="900" alt="Dismantle page showing how many copies are safe to dismantle"></p>
+
+*The banlist check and farming plan screenshots use a made-up sample collection. The others were taken before the
+banlist check was added, so they don't show its tags.*
 
 ---
 
@@ -128,6 +146,8 @@ The tool keeps that list from then on. If you later edit the deck in the game, i
 1. Get a free key at <https://aistudio.google.com/apikey> (any Google account).
 2. In the tool press **AI settings**, paste the key, and press **Test & save**.
 
+<p align="center"><img src="docs/images/ai-settings.png" width="480" alt="AI settings panel with a working key and the model picker"></p>
+
 The key is stored only in `config.json` next to the tool. On Google's free tier, Google may use your questions to
 improve its products, so don't type anything private.
 
@@ -142,6 +162,7 @@ improve its products, so don't type anything private.
 | Owned copies | Shared across a deck: a card in both the main and side deck isn't counted twice. |
 | Safe to dismantle | Copies you own, minus the most copies that any one of your saved decks, your read in-game decks, or the deck you're viewing uses. Prize copies count towards what you keep. The plainest finishes go first. |
 | Combined farming plan | A card needed by several decks counts once, at its highest copy count. |
+| Banlist | Master Duel's own list (not the TCG or OCG one), from masterduelmeta, refreshed daily. Copies are counted across main, extra and side. Offline, the last downloaded list is used; if there is none, the tool says the banlist wasn't checked. |
 | Packs | Konami's published odds: 8 cards per pack, about 2 URs and 6 to 7 SRs per 1,000 gems. Only 10-pack purchases include the SR and UR guarantees. These are averages, not promises. |
 | Structure Decks | 500 gems, fixed contents, up to 3 copies each. A copy is *worth it* if it gives at least 1 UR, or 3 SRs, that you need. |
 
@@ -202,7 +223,7 @@ How it fits together:
 
 | Site | Why |
 |---|---|
-| masterduelmeta.com | Deck types, top decks, guides, pack and Structure Deck contents. |
+| masterduelmeta.com | Deck types, top decks, guides, the banlist, pack and Structure Deck contents. |
 | db.ygoprodeck.com | Card names, texts and images, to match game card IDs to names. |
 | generativelanguage.googleapis.com | Only when you use Ask AI: your question, the hand and the deck list. |
 
@@ -212,7 +233,10 @@ Your collection, gems and decks stay on your PC. The only thing sent anywhere is
 
 ## Known limits
 
-- Banlist limits (Forbidden, Limited, Semi-Limited) aren't checked yet; only the 3-copy rule is.
+- The banlist check covers the standard Master Duel list. Events with their own card restrictions aren't checked.
+- The banlist check was added after v1.0.0. A v1.0.0 `.exe` doesn't have it: use a newer release, run from source,
+  or rebuild with **Build EXE.bat**.
+- Costs, farming and dismantling use each deck list as written, including copies over the banlist limit.
 - Pack advice uses masterduelmeta's list of where each card can be found, so a brand-new pack may be missing
   for a day or two.
 - After a big game update the reader may need adjusting.
