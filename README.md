@@ -11,7 +11,7 @@ running game, compares it with top decks from [masterduelmeta.com](https://www.m
 - which packs and Structure Decks to spend your gems on;
 - how a deck plays, from masterduelmeta guides and a free AI coach.
 
-<p align="center"><img src="docs/images/deck-cost.png" width="900" alt="Cost of a masterduelmeta deck compared with your collection, with banlist tags on limited cards"></p>
+<p align="center"><img src="docs/images/deck-cost.png" width="900" alt="Cost of a masterduelmeta deck compared with your collection"></p>
 
 Everything runs on your PC in your web browser. The tool never plays, clicks or automates anything in the game.
 
@@ -93,6 +93,8 @@ The first start downloads the card database (about 25 MB), so it takes a little 
 - **Ask AI**: build an opening hand, choose going first or second, ask a question, and get a step-by-step line
   from Google Gemini. Every question and answer is kept under that deck.
 
+<p align="center"><img src="docs/images/ask-ai.png" width="900" alt="Ask AI tab with the hand builder and earlier questions"></p>
+
 ### One of your in-game decks
 - A banner says whether the deck is legal and complete: 40 to 60 main deck cards, at most 15 Extra and 15 Side,
   no card over its banlist limit (Forbidden 0, Limited 1, Semi-Limited 2, all others 3), and no cards you don't own. Master Duel lets you save decks that break these rules.
@@ -100,6 +102,8 @@ The first start downloads the card database (about 25 MB), so it takes a little 
 - **Cost to finish**: CP needed to craft the missing cards.
 - **Matching guides**: the masterduelmeta deck types closest to your deck, with their guides.
 - **Ask AI**: like above, for your own list.
+
+<p align="center"><img src="docs/images/my-deck.png" width="900" alt="An in-game deck with missing cards outlined in red"></p>
 
 <p align="center"><img src="docs/images/banlist-check.png" width="900" alt="Banlist check on an in-game deck, listing cards over their limit"></p>
 
@@ -123,7 +127,8 @@ show only cards with spares, and choose whether your in-game decks are protected
 
 <p align="center"><img src="docs/images/dismantle.png" width="900" alt="Dismantle page showing how many copies are safe to dismantle"></p>
 
-*Screenshots use a made-up sample collection.*
+*The banlist check and farming plan screenshots use a made-up sample collection. The others were taken before the
+banlist check was added, so they don't show its tags.*
 
 ---
 
@@ -140,6 +145,8 @@ The tool keeps that list from then on. If you later edit the deck in the game, i
 ### Turn on Ask AI (free)
 1. Get a free key at <https://aistudio.google.com/apikey> (any Google account).
 2. In the tool press **AI settings**, paste the key, and press **Test & save**.
+
+<p align="center"><img src="docs/images/ai-settings.png" width="480" alt="AI settings panel with a working key and the model picker"></p>
 
 The key is stored only in `config.json` next to the tool. On Google's free tier, Google may use your questions to
 improve its products, so don't type anything private.
